@@ -1,0 +1,28 @@
+{
+  "name": "Primaisme Grand Undian",
+  "short_name": "Undian",
+  "description": "Aplikasi internal pengundian loyalty point salesman Primaisme.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFDF8",
+  "theme_color": "#C8101E",
+  "lang": "id-ID",
+  "categories": ["business", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
