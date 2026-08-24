@@ -131,6 +131,8 @@
     .history-empty{text-align:center;color:rgba(255,255,255,.35);padding:45px 15px}
     .history-item{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:11px 13px;margin-bottom:8px}
     .history-item small{color:var(--gold);font-weight:700}.history-item strong{display:block;margin:3px 0}.history-item span{font-size:.75rem;color:rgba(255,255,255,.4)}
+    .history-item.cancelled{opacity:.62}.history-item.cancelled strong{text-decoration:line-through}
+    .history-cancel{float:right;margin-top:-4px;border:1px solid rgba(200,16,30,.25);border-radius:8px;background:#fff;color:#8F0B14;padding:5px 8px;font:700 .68rem inherit;cursor:pointer}
     .winner-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.btn-reject{
       padding:13px 24px;border:1px solid rgba(255,255,255,.18);border-radius:100px;font-family:inherit;
       font-size:.9rem;font-weight:800;cursor:pointer;background:rgba(255,255,255,.06);color:#fff
@@ -717,11 +719,7 @@
       <p class="w-eyebrow">🎊 Selamat! Pemenang Undian adalah</p>
       <div class="w-name" id="winnerName"></div>
       <div class="w-coupon" id="winnerCoupon">🎟 Kupon No. —</div>
-      <div class="winner-actions" id="winnerActions">
-        <button class="btn-reject" onclick="rejectWinner()">↻ Batalkan &amp; Undi Ulang</button>
-        <button class="btn-winner-close" onclick="confirmWinner()">✓ Sahkan Pemenang</button>
-      </div>
-      <button class="btn-winner-close" id="btnWinnerClose" style="display:none" onclick="closeWinner()">Tutup</button>
+      <button class="btn-winner-close" id="btnWinnerClose" onclick="closeWinner()">Tutup</button>
     </div>
   </div>
 
@@ -790,7 +788,15 @@ function slots(){
   if(!eventState)return [];
   return eventState.prizes.flatMap(prize=>Array.from({length:prize.qty},(_,i)=>({prize,winnerNo:i+1})));
 }
-function currentSlot(){return slots()[eventState?.currentSlot||0]||null}
+function currentSlot(){
+  if(!eventState)return null;
+  const retry=eventState.redrawQueue?.[0];
+  if(retry){
+    const prize=eventState.prizes.find(p=>p.id===retry.prizeId);
+    if(prize)return {prize,winnerNo:retry.winnerNo,isRedraw:true};
+  }
+  return slots()[eventState.currentSlot||0]||null;
+}
 
 function initSetup(){
   eventState=loadEvent();
@@ -828,7 +834,7 @@ window.startEvent=function(){
   const keepProgress=Boolean(existing?.locked&&(existing.bowlReady||existing.winners?.length));
   if(keepProgress&&!confirm('Perubahan diterapkan pada acara yang sedang berjalan. Riwayat pemenang tetap dipertahankan. Lanjutkan?'))return;
   eventState={name,locked:true,prizes:draftPrizes.map(p=>({...p,qty:Math.max(1,Number(p.qty)||1)})),
-    winners:keepProgress?existing.winners:[],currentSlot:keepProgress?existing.currentSlot:0,bowlReady:keepProgress?existing.bowlReady:false,startedAt:existing?.startedAt||new Date().toISOString()};
+    winners:keepProgress?existing.winners:[],redrawQueue:keepProgress?(existing.redrawQueue||[]):[],currentSlot:keepProgress?existing.currentSlot:0,bowlReady:keepProgress?existing.bowlReady:false,startedAt:existing?.startedAt||new Date().toISOString()};
   if(!keepProgress)resetAll();
   saveEvent();showLive();
 };
@@ -840,6 +846,7 @@ window.resetEventData=function(){
   document.getElementById('eventName').value='Grand Undian Primaisme 2026';document.getElementById('btnResume').style.display='none';renderPrizeEditor();
 };
 function showLive(){
+  eventState.winners=eventState.winners||[];eventState.redrawQueue=eventState.redrawQueue||[];
   document.getElementById('setupPage').classList.add('hidden');document.getElementById('livePage').classList.remove('hidden');
   document.getElementById('liveEventName').textContent=`🏆 Primaisme · ${eventState.name}`;
   document.getElementById('historyEventName').textContent=eventState.name;
@@ -860,7 +867,9 @@ function renderCurrentPrize(){
     document.getElementById('currentPrizeName').textContent='🎉 Semua hadiah telah diundi';
     document.getElementById('btnStart').classList.remove('visible');setStatus('Seluruh pemenang telah ditentukan.');return;
   }
-  document.getElementById('prizeProgress').textContent=`Pengundian ${eventState.currentSlot+1} dari ${allSlots.length} · Pemenang ${slot.winnerNo} dari ${slot.prize.qty}`;
+  document.getElementById('prizeProgress').textContent=slot.isRedraw
+    ? `Undian ulang · Pemenang ${slot.winnerNo} dari ${slot.prize.qty}`
+    : `Pengundian ${eventState.currentSlot+1} dari ${allSlots.length} · Pemenang ${slot.winnerNo} dari ${slot.prize.qty}`;
   document.getElementById('currentPrizeName').textContent=slot.prize.name;
 }
 
@@ -1094,7 +1103,7 @@ function addAt(idx){
 function spawnPaper(p,k){
   const bowl=document.getElementById('papersInBowl');
   // Pool undian tetap berisi seluruh kupon; mangkuk hanya menampilkan tumpukan representatif.
-  if(bowl.childElementCount>=48)return;
+  if(bowl.childElementCount>=24)return;
   const el=document.createElement('div');
   el.className='paper-in-bowl';
   const rot=(Math.random()*36-18).toFixed(1)+'deg';
@@ -1183,7 +1192,7 @@ window.startUndian=async function(){
 function reveal(){
   const slot=currentSlot();
   if(!slot){isDrawing=false;return renderCurrentPrize()}
-  const won=eventState.winners||[];
+  const won=(eventState.winners||[]).filter(w=>w.status==='confirmed');
   const eligible=ALL.filter(({k,p})=>{
     if(slot.prize.rule==='repeat')return true;
     if(slot.prize.rule==='samePrize')return !won.some(w=>w.prizeId===slot.prize.id&&w.participantName===p.name);
@@ -1196,12 +1205,11 @@ function reveal(){
   const {k,p}=eligible[Math.floor(Math.random()*eligible.length)];
   lastWinner={name:`${p.e}  ${p.name}`,participantId:p.salesmanId,participantName:p.name,couponNumber:k,coupon:`🎟 Kupon No. ${k}`,
     prizeId:slot.prize.id,prizeName:slot.prize.name,winnerNo:slot.winnerNo};
+  recordWinner(lastWinner,slot);
   document.getElementById('winnerName').textContent=lastWinner.name;
   document.getElementById('winnerCoupon').textContent=lastWinner.coupon;
   document.getElementById('winnerOverlay').classList.add('show');
   setStatus(`🏆 ${p.name} (Kupon #${k}) — Selamat! 🎉`);
-  document.getElementById('winnerActions').style.display='flex';
-  document.getElementById('btnWinnerClose').style.display='none';
   sndFanfare();
   sndApplause();
   launchConfetti();
@@ -1212,50 +1220,53 @@ window.closeWinner=function(){
   document.getElementById('winnerOverlay').classList.remove('show');
 };
 
-window.rejectWinner=function(){
-  if(!lastWinner)return;
-  document.getElementById('winnerOverlay').classList.remove('show');lastWinner=null;
-  const btn=document.getElementById('btnStart');btn.style.cssText='';btn.classList.add('visible');
-  setStatus('Hasil dibatalkan. Siap untuk mengundi ulang.');
-};
-
-window.confirmWinner=function(){
-  if(!lastWinner||!eventState)return;
-  eventState.winners.push({id:`draw-${Date.now()}`,prizeId:lastWinner.prizeId,prizeName:lastWinner.prizeName,
-    winnerNo:lastWinner.winnerNo,participantId:lastWinner.participantId,participantName:lastWinner.participantName,couponNumber:lastWinner.couponNumber,
+function recordWinner(winner,slot){
+  eventState.winners.push({id:`draw-${Date.now()}`,prizeId:winner.prizeId,prizeName:winner.prizeName,
+    winnerNo:winner.winnerNo,participantId:winner.participantId,participantName:winner.participantName,couponNumber:winner.couponNumber,
     drawnAt:new Date().toISOString(),status:'confirmed'});
-  eventState.currentSlot++;saveEvent();renderHistory();renderCurrentPrize();
-  document.getElementById('winnerActions').style.display='none';document.getElementById('btnWinnerClose').style.display='inline-block';
+  if(slot.isRedraw)eventState.redrawQueue.shift();
+  else eventState.currentSlot++;
+  saveEvent();renderHistory();renderCurrentPrize();
   document.getElementById('btnViewWinner').classList.add('visible');
   const next=currentSlot();
   if(next){
     document.getElementById('btnStart').style.cssText='';document.getElementById('btnStart').classList.add('visible');
-    setStatus(`Pemenang disahkan. Berikutnya: ${next.prize.name}`);
-  }else setStatus('🎉 Semua pengundian selesai. Hasil telah tersimpan.');
-  lastWinner=null;
-};
+  }
+}
 
 window.viewWinner=function(){
-  const w=lastWinner||eventState?.winners?.at(-1);
+  const w=[...(eventState?.winners||[])].reverse().find(item=>item.status==='confirmed');
   if(!w) return;
   document.getElementById('winnerName').textContent=w.name||w.participantName;
   document.getElementById('winnerCoupon').textContent=w.coupon||`🎟 Kupon No. ${w.couponNumber}`;
-  document.getElementById('winnerActions').style.display='none';document.getElementById('btnWinnerClose').style.display='inline-block';
   document.getElementById('winnerOverlay').classList.add('show');
 };
 
 window.toggleHistory=function(){document.getElementById('historyPanel').classList.toggle('open')};
 function renderHistory(){
   const root=document.getElementById('historyList'),items=eventState?.winners||[];
-  document.getElementById('historyCount').textContent=items.length;root.innerHTML='';
+  document.getElementById('historyCount').textContent=items.filter(w=>w.status==='confirmed').length;root.innerHTML='';
   if(!items.length){root.innerHTML='<div class="history-empty">Belum ada pemenang yang disahkan.</div>';return}
   [...items].reverse().forEach((w,i)=>{
-    const el=document.createElement('div');el.className='history-item';
+    const el=document.createElement('div');el.className=`history-item${w.status==='cancelled'?' cancelled':''}`;
     const time=new Date(w.drawnAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'medium'});
-    el.innerHTML=`<small>${escapeHtml(w.prizeName)} · Pemenang ${w.winnerNo}</small><strong>${escapeHtml(w.participantName)}</strong><span>Kupon #${escapeHtml(w.couponNumber)} · ${time}</span>`;
+    el.innerHTML=`${w.status==='confirmed'?'<button class="history-cancel">Batalkan</button>':''}<small>${escapeHtml(w.prizeName)} · Pemenang ${w.winnerNo}</small><strong>${escapeHtml(w.participantName)}</strong><span>Kupon #${escapeHtml(w.couponNumber)} · ${time}${w.status==='cancelled'?' · DIBATALKAN':''}</span>`;
+    const cancelBtn=el.querySelector('.history-cancel');
+    if(cancelBtn)cancelBtn.addEventListener('click',()=>cancelHistoryWinner(w.id));
     root.appendChild(el);
   });
 }
+window.cancelHistoryWinner=function(id){
+  const winner=eventState?.winners?.find(w=>w.id===id);
+  if(!winner||winner.status!=='confirmed')return;
+  if(!confirm(`Batalkan ${winner.participantName} sebagai pemenang ${winner.prizeName}? Slot hadiah ini harus diundi ulang.`))return;
+  winner.status='cancelled';winner.cancelledAt=new Date().toISOString();
+  eventState.redrawQueue=eventState.redrawQueue||[];
+  eventState.redrawQueue.push({prizeId:winner.prizeId,winnerNo:winner.winnerNo,cancelledWinnerId:winner.id});
+  saveEvent();renderHistory();renderCurrentPrize();
+  document.getElementById('btnStart').style.cssText='';document.getElementById('btnStart').classList.add('visible');
+  setStatus(`Hasil dibatalkan. Siap mengundi ulang ${winner.prizeName}.`);
+};
 window.exportResults=function(){
   if(!eventState)return;
   const blob=new Blob([JSON.stringify({event:eventState.name,startedAt:eventState.startedAt,exportedAt:new Date().toISOString(),winners:eventState.winners},null,2)],{type:'application/json'});
