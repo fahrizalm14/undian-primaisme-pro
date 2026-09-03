@@ -1106,21 +1106,26 @@ function drawTicketPile(count,motionTime=0){
   const ctx=canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ticketPileCount=Math.min(count,TOTAL);
-  const visible=ticketPileCount,cols=20;
+  const visible=ticketPileCount;
   for(let i=0;i<visible;i++){
-    const row=Math.floor(i/cols),col=i%cols;
+    // Kapasitas membesar dari bawah ke atas: 12, 13, 14, ...
+    // Untuk 283 kupon hasilnya 15 lapis dan lapisan teratas berisi 24 kupon.
+    let row=0,col=i,rowCapacity=12;
+    while(col>=rowCapacity){col-=rowCapacity;row++;rowCapacity=12+row}
     // Pseudo-random deterministik: tumpukan tidak berubah posisi setiap kali counter bertambah.
     const rand=n=>{const x=Math.sin((i+1)*12.9898+n*78.233)*43758.5453;return x-Math.floor(x)};
-    const side=28+row*4.5;
+    const side=Math.max(30,100-row*5);
     const usable=canvas.width-side*2;
-    const slotsInRow=Math.min(cols,visible-row*cols);
+    let previousCapacity=0;
+    for(let r=0;r<row;r++)previousCapacity+=12+r;
+    const slotsInRow=Math.min(rowCapacity,visible-previousCapacity);
     let x=side+(slotsInRow===1?usable/2:(col/(slotsInRow-1))*usable)+(rand(1)-.5)*10;
     let y=canvas.height-24-row*16+(rand(2)-.5)*7;
     let angle=(rand(3)-.5)*.38;
     if(motionTime){
       const phase=i*.73+rand(4)*Math.PI*2;
       const speed=.0042+rand(5)*.0028;
-      const depth=.45+row/Math.max(1,Math.ceil(visible/cols));
+      const depth=.45+row/15;
       x+=Math.sin(motionTime*speed+phase)*(3+5*depth);
       y+=Math.cos(motionTime*(speed*.82)+phase)*(2+3*depth);
       angle+=Math.sin(motionTime*(speed*.65)+phase)*.16;
