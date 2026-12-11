@@ -901,25 +901,43 @@ function sndPlop(pitch=1){
 
 function sndDrumroll(dur){
   try{
-    const a=getACtx(),N=Math.min(420,Math.max(110,Math.ceil(dur*7))),t0=a.currentTime+.05;
-    const buf=a.createBuffer(1,Math.ceil(a.sampleRate*.05),a.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let j=0;j<d.length;j++)d[j]=Math.random()*2-1;
-    for(let i=0;i<N;i++){
-      const frac=i/(N-1);
-      // exponential bunching: slow → fast
-      const hitT=t0+dur*(1-Math.pow(1-frac,2.2));
-      const src=a.createBufferSource(); src.buffer=buf;
-      const flt=a.createBiquadFilter();
-      flt.type='bandpass';
-      flt.frequency.value=300+frac*1400;
-      flt.Q.value=.6;
-      const gn=a.createGain();
-      src.connect(flt);flt.connect(gn);gn.connect(a.destination);
-      const vol=0.2+frac*.55;
-      gn.gain.setValueAtTime(vol,hitT);
-      gn.gain.exponentialRampToValueAtTime(.001,hitT+.06);
-      src.start(hitT);src.stop(hitT+.07);
+    const a=getACtx(),t0=a.currentTime+.05,end=t0+dur;
+
+    // Rumble kayu berat: noise coklat yang mengembang lalu memudar pelan.
+    const len=Math.ceil(a.sampleRate*dur);
+    const rumbleBuf=a.createBuffer(1,len,a.sampleRate),rd=rumbleBuf.getChannelData(0);
+    let walk=0;
+    for(let i=0;i<len;i++){
+      walk=(walk+.02*(Math.random()*2-1))/1.02;
+      rd[i]=Math.max(-1,Math.min(1,walk*3.5));
+    }
+    const rumble=a.createBufferSource(),lowpass=a.createBiquadFilter(),rumbleGain=a.createGain();
+    rumble.buffer=rumbleBuf;
+    lowpass.type='lowpass';lowpass.frequency.value=260;
+    rumbleGain.gain.setValueAtTime(.0001,t0);
+    rumbleGain.gain.exponentialRampToValueAtTime(.4,t0+.9);
+    rumbleGain.gain.setValueAtTime(.4,end-1.6);
+    rumbleGain.gain.exponentialRampToValueAtTime(.0001,end);
+    rumble.connect(lowpass).connect(rumbleGain).connect(a.destination);
+    rumble.start(t0);rumble.stop(end);
+
+    // Ketukan kayu seperti bola yang berguling: makin cepat, lalu melambat saat rem.
+    const tapBuf=a.createBuffer(1,Math.ceil(a.sampleRate*.04),a.sampleRate),td=tapBuf.getChannelData(0);
+    for(let i=0;i<td.length;i++){
+      const t=i/a.sampleRate;
+      td[i]=(Math.sin(t*2*Math.PI*420)*.6+(Math.random()*2-1)*.4)*Math.exp(-t/.007);
+    }
+    let elapsed=.2;
+    while(elapsed<dur-.1){
+      const tap=a.createBufferSource(),tapGain=a.createGain();
+      tap.buffer=tapBuf;
+      tap.playbackRate.value=.9+Math.random()*.25;
+      tapGain.gain.value=.45+Math.random()*.15;
+      tap.connect(tapGain).connect(a.destination);
+      tap.start(t0+elapsed);
+      const accel=Math.min(1,elapsed/1.5);
+      const brake=Math.max(0,1-(dur-elapsed)/2.6);
+      elapsed+=.17-.09*accel+.22*brake*brake+.01*Math.random();
     }
   }catch(e){}
 }
