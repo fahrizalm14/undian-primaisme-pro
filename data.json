@@ -1,483 +1,112 @@
 [
   {
-    "salesmanId": "2061",
-    "name": "AZIS MUSLIM",
-    "coupons": ["0001", "0002", "0003"]
+    "salesmanId": "1331",
+    "name": "AGUS SYAUQI MURSALIN",
+    "coupons": ["0001"]
   },
   {
-    "salesmanId": "2414",
-    "name": "TRI WIDAYATI",
-    "coupons": ["0004", "0015", "0050"]
-  },
-  {
-    "salesmanId": "2374",
-    "name": "RUSITA WIJAYA",
-    "coupons": ["0005", "0270", "0271"]
-  },
-  {
-    "salesmanId": "2617",
-    "name": "SUKMA WINDIANTI",
-    "coupons": ["0006"]
-  },
-  {
-    "salesmanId": "1041",
-    "name": "ENDANG SUDIARSIH",
-    "coupons": ["0007", "0009"]
-  },
-  {
-    "salesmanId": "2318",
-    "name": "MUNDIROH",
-    "coupons": ["0008", "0012", "0017"]
-  },
-  {
-    "salesmanId": "1363",
-    "name": "SODIKIN",
-    "coupons": ["0010", "0139", "0140", "0141", "0142", "0143", "0257"]
-  },
-  {
-    "salesmanId": "2485",
-    "name": "MAYKE RATNA MARYANA",
-    "coupons": ["0011"]
-  },
-  {
-    "salesmanId": "2440",
-    "name": "HERU SANTOSO",
-    "coupons": ["0013", "0061"]
-  },
-  {
-    "salesmanId": "2583",
-    "name": "AHMAD ADIB",
-    "coupons": ["0014", "0222"]
-  },
-  {
-    "salesmanId": "2655",
-    "name": "BEATRICE LUTFIA EXTIARINI",
-    "coupons": ["0016"]
-  },
-  {
-    "salesmanId": "2314",
-    "name": "ISMIYATUL IMAMA",
-    "coupons": ["0018"]
-  },
-  {
-    "salesmanId": "2305",
-    "name": "AGUS RIYADI",
-    "coupons": ["0019"]
-  },
-  {
-    "salesmanId": "2647",
-    "name": "CELINE MELYANA",
-    "coupons": ["0020"]
-  },
-  {
-    "salesmanId": "2716",
-    "name": "RUSMONO",
-    "coupons": ["0021"]
-  },
-  {
-    "salesmanId": "2750",
-    "name": "NUSRON GHOZAI",
-    "coupons": ["0022", "0025", "0026", "0048", "0049"]
-  },
-  {
-    "salesmanId": "1051",
-    "name": "OKTIANA ANISA",
-    "coupons": ["0023", "0245", "0246", "0247", "0248", "0249", "0250", "0251"]
-  },
-  {
-    "salesmanId": "2451",
-    "name": "TITI LISTIOSARI",
-    "coupons": ["0024"]
-  },
-  {
-    "salesmanId": "2223",
-    "name": "AFIFAH",
-    "coupons": ["0027", "0057", "0281"]
-  },
-  {
-    "salesmanId": "2519",
-    "name": "SUMARNO",
-    "coupons": ["0028", "0029"]
-  },
-  {
-    "salesmanId": "2424",
-    "name": "NAILATUS SYARIFAH",
-    "coupons": ["0030", "0072"]
-  },
-  {
-    "salesmanId": "2072",
-    "name": "DARYO",
-    "coupons": [
-      "0031",
-      "0032",
-      "0033",
-      "0034",
-      "0035",
-      "0036",
-      "0130",
-      "0131",
-      "0132",
-      "0133",
-      "0134",
-      "0135",
-      "0242",
-      "0243",
-      "0244"
-    ]
-  },
-  {
-    "salesmanId": "2268",
-    "name": "AGUS KURNIAWAN",
-    "coupons": [
-      "0037",
-      "0046",
-      "0047",
-      "0055",
-      "0056",
-      "0059",
-      "0066",
-      "0071",
-      "0077",
-      "0078",
-      "0079",
-      "0118",
-      "0226",
-      "0227",
-      "0264",
-      "0272",
-      "0273",
-      "0274",
-      "0275",
-      "0276",
-      "0277",
-      "0278",
-      "0279",
-      "0280"
-    ]
-  },
-  {
-    "salesmanId": "2416",
-    "name": "ARI WIBOWO",
-    "coupons": [
-      "0038",
-      "0039",
-      "0040",
-      "0041",
-      "0042",
-      "0043",
-      "0044",
-      "0045",
-      "0153",
-      "0154",
-      "0155",
-      "0156",
-      "0157",
-      "0158",
-      "0159",
-      "0160"
-    ]
-  },
-  {
-    "salesmanId": "1160",
-    "name": "PAIJO",
-    "coupons": ["0051", "0080"]
-  },
-  {
-    "salesmanId": "2672",
-    "name": "MUSRIPIN",
-    "coupons": ["0052", "0060", "0073", "0074", "0076"]
-  },
-  {
-    "salesmanId": "1608",
-    "name": "AGUS SUPRIANTO",
-    "coupons": [
-      "0053",
-      "0054",
-      "0075",
-      "0081",
-      "0082",
-      "0083",
-      "0084",
-      "0086",
-      "0087",
-      "0088",
-      "0089",
-      "0090",
-      "0091",
-      "0092",
-      "0093",
-      "0094",
-      "0095",
-      "0096",
-      "0097",
-      "0098",
-      "0099",
-      "0100",
-      "0101",
-      "0102",
-      "0103",
-      "0104",
-      "0105",
-      "0106",
-      "0107",
-      "0108",
-      "0162",
-      "0163",
-      "0164",
-      "0165",
-      "0166"
-    ]
-  },
-  {
-    "salesmanId": "2747",
-    "name": "SLAMET RAHARJO",
-    "coupons": ["0058"]
-  },
-  {
-    "salesmanId": "2694",
-    "name": "SITI LIA FATHONATUN",
-    "coupons": ["0062", "0063", "0128"]
-  },
-  {
-    "salesmanId": "2238",
-    "name": "ARIF WIJAYANTO",
-    "coupons": ["0064", "0065"]
-  },
-  {
-    "salesmanId": "2131",
-    "name": "FATMAWATI",
-    "coupons": ["0067"]
-  },
-  {
-    "salesmanId": "2396",
-    "name": "CASTRO",
-    "coupons": ["0068"]
-  },
-  {
-    "salesmanId": "1454",
-    "name": "ISTIANAH",
-    "coupons": ["0069"]
-  },
-  {
-    "salesmanId": "1604",
-    "name": "MARCHATUN",
-    "coupons": ["0070"]
-  },
-  {
-    "salesmanId": "2151",
-    "name": "ASMAUL KHUSNA",
-    "coupons": ["0085"]
-  },
-  {
-    "salesmanId": "1616",
-    "name": "SISANTO",
-    "coupons": ["0109", "0111", "0112", "0124", "0144", "0220"]
-  },
-  {
-    "salesmanId": "1191",
-    "name": "CAHYONO",
-    "coupons": ["0110", "0127", "0145"]
-  },
-  {
-    "salesmanId": "1517",
-    "name": "DANAR SURYO SAPUTRO",
-    "coupons": ["0113", "0225"]
-  },
-  {
-    "salesmanId": "1026",
-    "name": "DEWI CATUR WATI",
-    "coupons": ["0114", "0265", "0266"]
-  },
-  {
-    "salesmanId": "1892",
-    "name": "IMAM LUKISTO",
-    "coupons": ["0115"]
-  },
-  {
-    "salesmanId": "1607",
-    "name": "SETIAWAN",
-    "coupons": ["0116", "0117", "0119", "0167"]
-  },
-  {
-    "salesmanId": "2609",
-    "name": "SLAMET ROBYONG",
-    "coupons": ["0120", "0121", "0122", "0123"]
-  },
-  {
-    "salesmanId": "1096",
-    "name": "DANANG SETIAWAN",
-    "coupons": ["0125"]
-  },
-  {
-    "salesmanId": "2367",
-    "name": "NUR ALFIAH",
-    "coupons": ["0126"]
-  },
-  {
-    "salesmanId": "2662",
-    "name": "BISRI",
-    "coupons": ["0129"]
-  },
-  {
-    "salesmanId": "2185",
-    "name": "JITO",
-    "coupons": [
-      "0136",
-      "0137",
-      "0172",
-      "0173",
-      "0174",
-      "0175",
-      "0176",
-      "0177",
-      "0178",
-      "0224",
-      "0228",
-      "0229",
-      "0230",
-      "0231"
-    ]
+    "salesmanId": "2751",
+    "name": "SABRINA NUR CAHYANINGTYAS",
+    "coupons": ["0002"]
   },
   {
     "salesmanId": "2584",
     "name": "HERZA NANDA PUTRI",
-    "coupons": ["0138"]
+    "coupons": ["0003"]
+  },
+  {
+    "salesmanId": "1616",
+    "name": "SISANTO",
+    "coupons": ["0004", "0020", "0026"]
+  },
+  {
+    "salesmanId": "1129",
+    "name": "AHMAD ABDUL MAJID",
+    "coupons": ["0005"]
+  },
+  {
+    "salesmanId": "2151",
+    "name": "ASMAUL KHUSNA",
+    "coupons": ["0006"]
+  },
+  {
+    "salesmanId": "1028",
+    "name": "KUSTIADI",
+    "coupons": ["0007", "0008", "0009", "0010"]
+  },
+  {
+    "salesmanId": "2293",
+    "name": "AYU FITRIANINGSIH",
+    "coupons": ["0011"]
+  },
+  {
+    "salesmanId": "2255",
+    "name": "CIPTO SUGIARTO",
+    "coupons": ["0012", "0013", "0014", "0015", "0016", "0017", "0018", "0019"]
+  },
+  {
+    "salesmanId": "2223",
+    "name": "AFIFAH",
+    "coupons": ["0021", "0030"]
   },
   {
     "salesmanId": "2047",
     "name": "ANDRIAN AFRIANTO",
-    "coupons": [
-      "0146",
-      "0147",
-      "0148",
-      "0152",
-      "0161",
-      "0168",
-      "0169",
-      "0179",
-      "0180"
-    ]
+    "coupons": ["0022"]
   },
   {
-    "salesmanId": "1115",
-    "name": "LILIEK HARMINTO",
-    "coupons": ["0149", "0150", "0151", "0267"]
-  },
-  {
-    "salesmanId": "2444",
-    "name": "HARI INDRA",
-    "coupons": [
-      "0170",
-      "0171",
-      "0181",
-      "0182",
-      "0183",
-      "0184",
-      "0185",
-      "0186",
-      "0187",
-      "0188",
-      "0189",
-      "0190",
-      "0191",
-      "0192",
-      "0193",
-      "0194",
-      "0195",
-      "0196",
-      "0197",
-      "0198",
-      "0199",
-      "0200",
-      "0201",
-      "0202",
-      "0203",
-      "0204",
-      "0205",
-      "0206",
-      "0207",
-      "0208",
-      "0209",
-      "0210",
-      "0211",
-      "0212",
-      "0213",
-      "0214",
-      "0215",
-      "0216",
-      "0217",
-      "0218"
-    ]
+    "salesmanId": "2414",
+    "name": "TRI WIDAYATI",
+    "coupons": ["0023", "0024"]
   },
   {
     "salesmanId": "1161",
     "name": "AMAT HERMANTO",
-    "coupons": ["0219"]
+    "coupons": ["0025"]
   },
   {
     "salesmanId": "2386",
     "name": "FAKRI ARIYAWAN",
-    "coupons": ["0221"]
+    "coupons": ["0027", "0029"]
   },
   {
-    "salesmanId": "2737",
-    "name": "MINHAYATI",
-    "coupons": ["0223", "0260", "0261"]
+    "salesmanId": "2546",
+    "name": "AWANG KURNIANTO",
+    "coupons": ["0028"]
+  },
+  {
+    "salesmanId": "1191",
+    "name": "CAHYONO",
+    "coupons": ["0031", "0032"]
   },
   {
     "salesmanId": "1541",
     "name": "PURWANTO",
-    "coupons": [
-      "0232",
-      "0233",
-      "0234",
-      "0235",
-      "0236",
-      "0237",
-      "0238",
-      "0239",
-      "0240",
-      "0241"
-    ]
+    "coupons": ["0033", "0034", "0035", "0036", "0037", "0038", "0039", "0040", "0041", "0042"]
   },
   {
-    "salesmanId": "1113",
-    "name": "NOVITA TRI ISNAENI",
-    "coupons": ["0252"]
+    "salesmanId": "2655",
+    "name": "BEATRICE LUTFIA EXTIARINI",
+    "coupons": ["0043", "0044", "0045"]
   },
   {
-    "salesmanId": "2041",
-    "name": "ERWIN WIJAYANTO",
-    "coupons": ["0253"]
+    "salesmanId": "2501",
+    "name": "ITA PURWATI",
+    "coupons": ["0046", "0047", "0048", "0049", "0050"]
   },
   {
-    "salesmanId": "2754",
-    "name": "NAILATUS SYARIFAH",
-    "coupons": ["0254"]
+    "salesmanId": "1096",
+    "name": "DANANG SETIAWAN",
+    "coupons": ["0051", "0052", "0053", "0054", "0055", "0056", "0057", "0058", "0059", "0060", "0061", "0062", "0063", "0064", "0065", "0066", "0067", "0068", "0069", "0070", "0071", "0072", "0073", "0074"]
   },
   {
-    "salesmanId": "2465",
-    "name": "SOBRI",
-    "coupons": ["0255", "0256"]
+    "salesmanId": "2268",
+    "name": "AGUS KURNIAWAN",
+    "coupons": ["0075", "0076", "0077", "0078", "0079", "0080", "0081", "0082", "0083", "0084", "0085", "0086", "0087", "0088", "0089"]
   },
   {
-    "salesmanId": "2548",
-    "name": "FERI HAPSARI",
-    "coupons": ["0258", "0259", "0282", "0283"]
-  },
-  {
-    "salesmanId": "2184",
-    "name": "SUGIYATNO",
-    "coupons": ["0262"]
-  },
-  {
-    "salesmanId": "2174",
-    "name": "AMAR WAKHID",
-    "coupons": ["0263"]
-  },
-  {
-    "salesmanId": "2060",
-    "name": "RISWANTO",
-    "coupons": ["0268", "0269"]
+    "salesmanId": "2737",
+    "name": "MINHAYATI",
+    "coupons": ["0090", "0091", "0092", "0093", "0094", "0095", "0096", "0097", "0098", "0099", "0100", "0101", "0102"]
   }
 ]
